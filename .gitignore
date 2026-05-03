@@ -1,0 +1,68 @@
+# Node / Vite / React
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.DS_Store
+/dist
+/build
+/.vite
+/.turbo
+.env
+.env.*
+.vscode/
+.idea/
+*.local
+
+# Java / Maven
+/target/
+**/target/
+*.log
+*.class
+*.war
+*.ear
+*.jar
+*.iml
+*.ipr
+*.iws
+.idea/
+.settings/
+*.log
+
+# Spring Boot
+spring.log
+
+# IDE config
+*.swp
+*~
+.gradle/
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Postgres / local database files
+*.sql
+*.dump
+*.backup
+pgdata/
+pgdata* 
+
+# Misc
+coverage/
+coverage-final.json
+npm-debug.log*
+yarn-debug.log*
+package-lock.json
+pnpm-lock.yaml
+
+# Ignore project-specific secrets
+*.key
+*.pem
+*.cert
+*.env.local
+*.env.development.local
+*.env.test.local
+*.env.production.local
