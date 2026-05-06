@@ -3,16 +3,22 @@ package com.autoverse.showroom.service;
 import com.autoverse.showroom.dto.BookingRequest;
 import com.autoverse.showroom.entity.*;
 import com.autoverse.showroom.repository.*;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
-@RequiredArgsConstructor
 public class BookingService {
 
     private final BookingRepository bookingRepository;
     private final UserRepository userRepository;
     private final CarRepository carRepository;
+
+    public BookingService(BookingRepository bookingRepository,
+                          UserRepository userRepository,
+                          CarRepository carRepository) {
+        this.bookingRepository = bookingRepository;
+        this.userRepository = userRepository;
+        this.carRepository = carRepository;
+    }
 
     public Booking createBooking(BookingRequest request, String userEmail) {
         User user = userRepository.findByEmail(userEmail)

@@ -3,7 +3,6 @@ package com.autoverse.showroom.service;
 import com.autoverse.showroom.dto.CarDto;
 import com.autoverse.showroom.entity.Car;
 import com.autoverse.showroom.repository.CarRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -15,13 +14,16 @@ import java.util.List;
 import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor
 public class CarService {
 
     private final CarRepository carRepository;
 
     @Value("${app.upload.dir}")
     private String uploadDir;
+
+    public CarService(CarRepository carRepository) {
+        this.carRepository = carRepository;
+    }
 
     public List<Car> getAllCars() {
         return carRepository.findAll();
